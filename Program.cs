@@ -68,6 +68,37 @@ class Program
         }
     }
 
+    static void GradesAvg()
+    {
+        Console.WriteLine("ŚREDNIA OCEN");
+
+        Console.Write("PODAJ ILE OCEN WPISZESZ: ");
+        int numGrades = Convert.ToInt32(Console.ReadLine());
+
+        double sum = 0.00;
+
+        for (int i = 0; i < numGrades; i++)
+        {
+            Console.Write($"PODAJ OCENĘ {i + 1}: ");
+            double grade = Convert.ToDouble(Console.ReadLine());
+
+            sum += grade;
+        }
+
+        double avg = sum / numGrades;
+
+        Console.WriteLine($"ŚREDNIA OCEN WYNOSI: {avg}");
+
+        if (avg >= 3.00)
+        {
+            Console.WriteLine("UCZEŃ ZDAŁ PRZEDMIOT");
+        }
+        else
+        {
+            Console.WriteLine("UCZEŃ NIE ZDAŁ PRZEDMIOTU");
+        }
+    }
+
     static void Main()
     {
         Console.WriteLine("WYBIERZ PROGRAM");
@@ -85,6 +116,10 @@ class Program
         else if (choice == "2")
         {
             TempConverter();
+        }
+        else if (choice == "3")
+        {
+            GradesAvg();
         }
         else
         {
