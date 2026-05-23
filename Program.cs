@@ -2,7 +2,7 @@
 
 class Program
 {
-        static void Calculator()
+    static void Calculator()
     {
         Console.WriteLine("KALKULATOR");
 
@@ -37,7 +37,38 @@ class Program
         }
     }
 
-        static void Main()
+    static void TempConverter()
+    {
+        Console.WriteLine("KONWERTER TEMPERATUR");
+
+        Console.Write("WYBIERZ KIERUNEK KONWERSJI C/F: ");
+        string conversion = Console.ReadLine()!;
+
+        if (conversion.ToUpper() == "C")
+        {
+            Console.Write("PODAJ TEMPERATURE W °C: ");
+            double c = Convert.ToDouble(Console.ReadLine());
+
+            double f = c * 1.8 + 32;
+
+            Console.WriteLine($"{c} °C = {f} °F");
+        }
+        else if (conversion.ToUpper() == "F")
+        {
+            Console.Write("PODAJ TEMPERATURE W °F: ");
+            double f = Convert.ToDouble(Console.ReadLine());
+
+            double c = (f - 32) / 1.8;
+
+            Console.WriteLine($"{f} °F = {c} °C");
+        }
+        else
+        {
+            Console.WriteLine("NIEPOPRAWNY WYBÓR!");
+        }
+    }
+
+    static void Main()
     {
         Console.WriteLine("WYBIERZ PROGRAM");
         Console.WriteLine("1. KALKULATOR");
@@ -50,6 +81,10 @@ class Program
         if (choice == "1")
         {
             Calculator();
+        }
+        else if (choice == "2")
+        {
+            TempConverter();
         }
         else
         {
